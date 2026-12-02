@@ -1,0 +1,11 @@
+1.2.3.4 - - [01/Dec/2026:10:00:00 +0000] "GET /pricing HTTP/1.1" 200 512 "https://chatgpt.com/" "Mozilla/5.0"
+1.2.3.5 - - [01/Dec/2026:10:01:00 +0000] "GET /blog/llms-txt?utm_source=chatgpt.com HTTP/1.1" 200 512 "-" "Mozilla/5.0"
+1.2.3.6 - - [01/Dec/2026:10:02:00 +0000] "GET /blog/llms-txt HTTP/1.1" 200 512 "https://www.perplexity.ai/" "Mozilla/5.0"
+1.2.3.7 - - [01/Dec/2026:10:03:00 +0000] "GET / HTTP/1.1" 200 512 "https://gemini.google.com/" "Mozilla/5.0"
+1.2.3.8 - - [01/Dec/2026:10:04:00 +0000] "GET / HTTP/1.1" 200 512 "https://www.google.com/" "Mozilla/5.0"
+1.2.3.9 - - [01/Dec/2026:10:05:00 +0000] "GET /pricing HTTP/1.1" 200 512 "https://claude.ai/" "Mozilla/5.0"
+1.2.3.9 - - [01/Dec/2026:10:05:01 +0000] "GET /missing HTTP/1.1" 404 0 "https://claude.ai/" "Mozilla/5.0"
+1.2.3.1 - - [01/Dec/2026:10:06:00 +0000] "GET /pricing HTTP/1.1" 200 512 "https://notchatgpt.com/" "Mozilla/5.0"
+1.2.3.2 - - [01/Dec/2026:10:07:00 +0000] "POST /api HTTP/1.1" 200 512 "https://chatgpt.com/" "Mozilla/5.0"
+1.2.3.3 - - [01/Dec/2026:10:08:00 +0000] "GET /pricing HTTP/1.1" 200 512 "https://chat.openai.com/c/abc" "Mozilla/5.0"
+garbage line
