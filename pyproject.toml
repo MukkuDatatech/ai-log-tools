@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ai-log-tools"
 version = "0.1.0"
-description = "Verify AI crawlers (GPTBot, PerplexityBot) against published IP ranges and count visits referred by ChatGPT, Perplexity, Gemini and other assistants, from web server access logs."
+description = "See what non-JavaScript AI crawlers can read on a page, verify AI crawlers (GPTBot, PerplexityBot) against published IP ranges and count visits referred by ChatGPT, Perplexity, Gemini and other assistants, from web server access logs."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.8"
@@ -28,6 +28,7 @@ Source = "https://github.com/MukkuDatatech/ai-log-tools"
 [project.scripts]
 verify-ai-bots = "verify_ai_bots:cli"
 ai-referrals = "ai_referrals:cli"
+ai-view = "ai_view:cli"
 
 [tool.setuptools]
-py-modules = ["ai_referrals", "verify_ai_bots"]
+py-modules = ["ai_referrals", "verify_ai_bots", "ai_view"]

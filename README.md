@@ -1,9 +1,11 @@
 # ai-log-tools
 
-Two small, dependency-free Python scripts that answer two questions from your web server's access logs:
+Small, dependency-free Python scripts for checking how AI crawlers and assistants see your site. Two of them answer questions from your web server's access logs:
 
 1. **Are the AI crawlers in my logs real?** `verify_ai_bots.py` checks hits claiming to be GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot or Perplexity-User against the IP ranges those companies publish, and flags fakes.
 2. **How many visitors do AI assistants send me?** `ai_referrals.py` counts visits referred by ChatGPT, Perplexity, Gemini, Copilot, Claude, DeepSeek and Grok, with the top landing pages for each.
+
+3. **What can an AI crawler actually read on my page?** `ai_view.py` fetches a page like GPTBot does (no JavaScript), shows the readable text and word count, checks phrases you name, and reports what `robots.txt` says for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot and CCBot.
 
 Python 3.8+, standard library only. Works with the Apache/Nginx "combined" log format.
 
@@ -13,13 +15,14 @@ Python 3.8+, standard library only. Works with the Apache/Nginx "combined" log f
 pip install ai-log-tools
 ```
 
-This adds two commands, `verify-ai-bots` and `ai-referrals`. Or just download the two scripts: they have no dependencies.
+This adds three commands: `verify-ai-bots`, `ai-referrals` and `ai-view`. Or just download the two scripts: they have no dependencies.
 
 ## Usage
 
 ```bash
 verify-ai-bots /var/log/nginx/access.log
 ai-referrals /var/log/nginx/access.log /var/log/nginx/access.log.1
+ai-view https://yoursite.com/pricing "per month"
 ```
 
 Without installing:
@@ -60,6 +63,8 @@ $ python ai_referrals.py access.log
 If one list can't be fetched, that crawler is skipped with a warning rather than reported as fake.
 
 **AI referrals.** A visit counts when its `Referer` host is an assistant's domain (exact or subdomain, so look-alikes such as `notchatgpt.com` don't match), or when the URL carries `utm_source=chatgpt.com`, which ChatGPT adds to its links. Only successful `GET` requests are counted.
+
+**What a crawler can read.** Most AI crawlers fetch raw HTML and don't execute JavaScript (Vercel measured this across GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot and PerplexityBot; Gemini is the exception because it uses Googlebot). `ai_view.py` strips scripts, styles, `<noscript>` and comments and shows what's left. If the word count is near zero, your content is rendered client-side.
 
 ## Limits
 
