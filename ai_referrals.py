@@ -60,7 +60,11 @@ def main(files):
         print(f"  {ai:<11}{n:>6}   top pages: {top}")
 
 
-if __name__ == "__main__":
+def cli():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     main(sys.argv[1:])
+
+
+if __name__ == "__main__":
+    cli()

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-log-tools"
+version = "0.1.0"
+description = "Verify AI crawlers (GPTBot, PerplexityBot) against published IP ranges and count visits referred by ChatGPT, Perplexity, Gemini and other assistants, from web server access logs."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [{ name = "Get AI Vizible (Techieon)" }]
+keywords = ["gptbot", "ai crawlers", "access logs", "seo", "generative engine optimization", "llm seo", "referrer"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Internet :: Log Analysis",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+
+[project.urls]
+Homepage = "https://github.com/MukkuDatatech/ai-log-tools"
+Source = "https://github.com/MukkuDatatech/ai-log-tools"
+"Made by" = "https://getvizible.online"
+
+[project.scripts]
+verify-ai-bots = "verify_ai_bots:cli"
+ai-referrals = "ai_referrals:cli"
+
+[tool.setuptools]
+py-modules = ["ai_referrals", "verify_ai_bots"]

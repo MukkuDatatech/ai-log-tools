@@ -63,7 +63,11 @@ def main(files):
         print(f"{bot:16} {status:9} {n}")
 
 
-if __name__ == "__main__":
+def cli():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     main(sys.argv[1:])
+
+
+if __name__ == "__main__":
+    cli()

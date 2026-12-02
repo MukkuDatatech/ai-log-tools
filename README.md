@@ -7,7 +7,22 @@ Two small, dependency-free Python scripts that answer two questions from your we
 
 Python 3.8+, standard library only. Works with the Apache/Nginx "combined" log format.
 
+## Install
+
+```bash
+pip install ai-log-tools
+```
+
+This adds two commands, `verify-ai-bots` and `ai-referrals`. Or just download the two scripts: they have no dependencies.
+
 ## Usage
+
+```bash
+verify-ai-bots /var/log/nginx/access.log
+ai-referrals /var/log/nginx/access.log /var/log/nginx/access.log.1
+```
+
+Without installing:
 
 ```bash
 python verify_ai_bots.py /var/log/nginx/access.log
