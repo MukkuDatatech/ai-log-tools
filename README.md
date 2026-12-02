@@ -15,7 +15,7 @@ Python 3.8+, standard library only. Works with the Apache/Nginx "combined" log f
 pip install ai-log-tools
 ```
 
-This adds three commands: `verify-ai-bots`, `ai-referrals` and `ai-view`. Or just download the two scripts: they have no dependencies.
+This adds three commands: `verify-ai-bots`, `ai-referrals` and `ai-view`. Or just download the scripts: they have no dependencies.
 
 ## Usage
 
