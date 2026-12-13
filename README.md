@@ -84,7 +84,7 @@ The tests run offline.
 
 ## Background
 
-Write-ups with more detail: [spotting fake AI crawlers](https://dev.to/getvizibleonline/is-that-really-gptbot-how-to-spot-fake-ai-crawlers-in-your-server-logs-9j) and [counting AI referral traffic](https://dev.to/getvizibleonline/how-many-visitors-do-chatgpt-and-perplexity-actually-send-you-count-them-from-your-access-logs-3hmb).
+Write-ups with more detail: [spotting fake AI crawlers](https://dev.to/getvizibleonline/is-that-really-gptbot-how-to-spot-fake-ai-crawlers-in-your-server-logs-9j) [counting AI referral traffic](https://dev.to/getvizibleonline/how-many-visitors-do-chatgpt-and-perplexity-actually-send-you-count-them-from-your-access-logs-3hmb), [what non-JavaScript AI crawlers can read](https://dev.to/getvizibleonline/can-chatgpt-actually-read-your-page-most-ai-crawlers-dont-run-javascript-test-yours-in-one-2gfd) and [which AI bots your robots.txt and firewall let in](https://dev.to/getvizibleonline/your-robotstxt-says-yes-your-firewall-says-403-check-which-ai-bots-can-actually-reach-your-site-n2e).
 
 Made by the team behind [Get AI Vizible](https://getvizible.online), which tracks how AI assistants mention brands. These scripts are free and stand alone; they don't need or call our product.
 
