@@ -6,6 +6,7 @@ Small, dependency-free Python scripts for checking how AI crawlers and assistant
 2. **How many visitors do AI assistants send me?** `ai_referrals.py` counts visits referred by ChatGPT, Perplexity, Gemini, Copilot, Claude, DeepSeek and Grok, with the top landing pages for each.
 
 3. **What can an AI crawler actually read on my page?** `ai_view.py` fetches a page like GPTBot does (no JavaScript), shows the readable text and word count, checks phrases you name, and reports what `robots.txt` says for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot and CCBot.
+4. **Can the AI bots get in at all?** `ai_access.py` checks 11 AI training, search and user-fetch agents against your `robots.txt` (RFC 9309 matching), then requests the page with each bot's user agent and flags anything your server or firewall blocks that a browser gets.
 
 Python 3.8+, standard library only. Works with the Apache/Nginx "combined" log format.
 
@@ -15,7 +16,7 @@ Python 3.8+, standard library only. Works with the Apache/Nginx "combined" log f
 pip install ai-log-tools
 ```
 
-This adds three commands: `verify-ai-bots`, `ai-referrals` and `ai-view`. Or just download the scripts: they have no dependencies.
+This adds four commands: `verify-ai-bots`, `ai-referrals`, `ai-view` and `ai-access`. Or just download the scripts: they have no dependencies.
 
 ## Usage
 
@@ -23,6 +24,7 @@ This adds three commands: `verify-ai-bots`, `ai-referrals` and `ai-view`. Or jus
 verify-ai-bots /var/log/nginx/access.log
 ai-referrals /var/log/nginx/access.log /var/log/nginx/access.log.1
 ai-view https://yoursite.com/pricing "per month"
+ai-access https://yoursite.com/pricing
 ```
 
 Without installing:

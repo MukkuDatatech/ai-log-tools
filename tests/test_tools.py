@@ -5,6 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import ai_access  # noqa: E402
 import ai_referrals  # noqa: E402
 import ai_view  # noqa: E402
 import verify_ai_bots  # noqa: E402
@@ -49,6 +50,50 @@ class AiView(unittest.TestCase):
         self.assertIn("Plans start at $49 a month.", text)
         self.assertIn("Acme & Co", text)
         self.assertNotIn("hidden note", text)
+
+
+class AiAccess(unittest.TestCase):
+    ROBOTS = """
+User-agent: GPTBot
+User-agent: CCBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: *
+Disallow: /private/
+Allow: /private/public-*.html$
+Disallow: /*?session=
+"""
+
+    def test_groups_and_precedence(self):
+        g = ai_access.parse_robots(self.ROBOTS)
+        allows = ai_access.robots_allows
+        self.assertFalse(allows(g, "GPTBot", "/pricing"))
+        self.assertFalse(allows(g, "ccbot", "/"))
+        self.assertTrue(allows(g, "OAI-SearchBot", "/private/x"))  # own group, * ignored
+        self.assertTrue(allows(g, "ClaudeBot", "/pricing"))  # falls back to *
+        self.assertFalse(allows(g, "ClaudeBot", "/private/x"))
+        self.assertTrue(allows(g, "ClaudeBot", "/private/public-a.html"))  # longer Allow wins
+        self.assertFalse(allows(g, "ClaudeBot", "/private/public-a.html?x"))  # $ anchors
+        self.assertFalse(allows(g, "ClaudeBot", "/a?session=1"))
+        self.assertTrue(ai_access.named_in_robots(g, "gptbot"))
+        self.assertFalse(ai_access.named_in_robots(g, "ClaudeBot"))
+
+    def test_empty_disallow_and_no_robots(self):
+        g = ai_access.parse_robots("User-agent: *\nDisallow:\n")
+        self.assertTrue(ai_access.robots_allows(g, "GPTBot", "/"))
+        self.assertTrue(ai_access.robots_allows({}, "GPTBot", "/"))
+
+    def test_verdict(self):
+        v = ai_access.verdict
+        self.assertEqual(v(True, True, 403, 200), "BLOCKED by server")
+        self.assertEqual(v(False, True, 403, 200), "BLOCKED by server + robots.txt")
+        self.assertEqual(v(False, True, 200, 200), "blocked by robots.txt")
+        self.assertIn("may ignore", v(False, False, 200, 200))
+        self.assertEqual(v(True, True, 200, 200), "ok")
+        self.assertEqual(v(True, True, 403, 403), "error")
 
 
 if __name__ == "__main__":
