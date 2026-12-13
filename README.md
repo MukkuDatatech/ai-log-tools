@@ -13,7 +13,7 @@ Python 3.8+, standard library only. Works with the Apache/Nginx "combined" log f
 ## Install
 
 ```bash
-pip install ai-log-tools
+pip install git+https://github.com/MukkuDatatech/ai-log-tools
 ```
 
 This adds four commands: `verify-ai-bots`, `ai-referrals`, `ai-view` and `ai-access`. Or just download the scripts: they have no dependencies.
